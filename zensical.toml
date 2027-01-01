@@ -1,0 +1,152 @@
+[project]
+site_url = "https://avinashandhale01.github.io/learn-python/"
+site_name = "Learn Python"
+site_description = "Free Python notes: core language, OOP, internals, asyncio, typing and Python for Gen AI and LLM apps, with tested examples."
+site_author = "Avinash Andhale"
+
+repo_url = "https://github.com/AvinashAndhale01/learn-python"
+repo_name = "learn-python"
+
+# Add each page here when it is written (see CLAUDE.md -> "Adding a page").
+nav = [
+  { "Home" = "index.md" },
+  { "Part 1: Core Language" = [
+    { "How Python Runs Your Code" = "core/how-python-runs.md" },
+    { "Objects, Names & Identity" = "core/objects-names-identity.md" },
+    { "Mutability, Copying & Argument Passing" = "core/mutability-copying.md" },
+    { "Numbers, Booleans & Truthiness" = "core/numbers-booleans-truthiness.md" },
+    { "Strings, Bytes & Unicode" = "core/strings-bytes-unicode.md" },
+    { "Lists & Tuples" = "core/lists-tuples.md" },
+    { "Dictionaries & Sets" = "core/dicts-sets.md" },
+    { "Comprehensions & Generator Expressions" = "core/comprehensions.md" },
+    { "Control Flow & Pattern Matching" = "core/control-flow-pattern-matching.md" },
+  ] },
+  { "Part 2: Functions" = [
+    { "Functions & Arguments" = "functions/functions-arguments.md" },
+    { "Scope, LEGB & Closures" = "functions/scope-closures.md" },
+    { "Lambda, map, filter & reduce" = "functions/lambda-map-filter-reduce.md" },
+    { "Decorators" = "functions/decorators.md" },
+    { "Caching & Memoization" = "functions/caching-memoization.md" },
+    { "Iterators & Generators" = "functions/iterators-generators.md" },
+    { "Context Managers" = "functions/context-managers.md" },
+  ] },
+  { "Part 3: Object-Oriented Python" = [
+    { "Classes & Objects" = "oop/classes-objects.md" },
+    { "Inheritance, MRO & super()" = "oop/inheritance-mro-super.md" },
+    { "Encapsulation & Properties" = "oop/encapsulation-properties.md" },
+    { "Dunder Methods & the Data Model" = "oop/dunder-methods.md" },
+    { "Abstract Base Classes & Protocols" = "oop/abc-protocols.md" },
+    { "Dataclasses, NamedTuple & __slots__" = "oop/dataclasses-slots.md" },
+    { "Descriptors & Attribute Lookup" = "oop/descriptors.md" },
+    { "Metaclasses & Class Creation" = "oop/metaclasses.md" },
+  ] },
+  { "Part 4: Errors, Modules & Standard Library" = [
+    { "Exceptions & Error Handling" = "stdlib/exceptions.md" },
+    { "Modules, Packages & Imports" = "stdlib/modules-imports.md" },
+    { "collections, itertools, heapq & bisect" = "stdlib/collections-itertools.md" },
+    { "Files, pathlib & Serialization" = "stdlib/files-serialization.md" },
+    { "Regular Expressions" = "stdlib/regular-expressions.md" },
+    { "Logging" = "stdlib/logging.md" },
+  ] },
+  { "Part 5: Types & Validation" = [
+    { "Type Hints & Static Typing" = "typing/type-hints.md" },
+    { "Pydantic for Data Validation" = "typing/pydantic.md" },
+  ] },
+  { "Part 6: Internals & Performance" = [
+    { "Memory Management & Garbage Collection" = "internals/memory-gc.md" },
+    { "The GIL & Free-Threaded Python" = "internals/gil-free-threading.md" },
+    { "Performance & Profiling" = "internals/performance-profiling.md" },
+  ] },
+  { "Part 7: Concurrency" = [
+    { "Concurrency Models" = "concurrency/concurrency-models.md" },
+    { "Threading & Synchronization" = "concurrency/threading.md" },
+    { "Multiprocessing" = "concurrency/multiprocessing.md" },
+    { "Asyncio Fundamentals" = "concurrency/asyncio-fundamentals.md" },
+    { "Async Patterns for LLM Apps" = "concurrency/async-llm-patterns.md" },
+  ] },
+  { "Part 8: Python for Gen AI Engineering" = [
+    { "HTTP Clients, Retries & Rate Limits" = "genai/http-clients-retries.md" },
+    { "Configuration & Secrets" = "genai/config-secrets.md" },
+    { "Large Data & Chunking Pipelines" = "genai/chunking-pipelines.md" },
+    { "Introspection & Function-to-Tool Schemas" = "genai/introspection-tool-schemas.md" },
+    { "FastAPI for LLM Backends" = "genai/fastapi-llm-backends.md" },
+    { "NumPy Essentials for Embeddings" = "genai/numpy-embeddings.md" },
+  ] },
+  { "Part 9: Testing & Tooling" = [
+    { "Testing with pytest & Mocking" = "tooling/pytest-mocking.md" },
+    { "Environments, Packaging & Tooling" = "tooling/packaging-tooling.md" },
+  ] },
+  { "Part 10: Revision" = [
+    { "What's New: Python 3.10 → 3.15" = "revision/whats-new.md" },
+  ] },
+]
+
+extra_css = ["stylesheets/extra.css"]
+
+[project.theme]
+# SEO tags (Open Graph, JSON-LD, seo_title) live in overrides/main.html.
+custom_dir = "overrides"
+language = "en"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.instant",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[project.theme.icon]
+logo = "lucide/book-open"
+
+# Light/dark mode: follows the system setting, with a toggle in the header.
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.magiclink = {}
+# Glossary: every acronym defined here gets a hover tooltip on every page.
+pymdownx.snippets.auto_append = ["includes/glossary.md"]
+pymdownx.snippets.check_paths = true
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tabbed.combine_header_slug = true

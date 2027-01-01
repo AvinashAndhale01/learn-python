@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Zensical build output and cache
+site/
+.cache/
+
+# Secrets (never commit these)
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+CLAUDE.md
+PROGRESS.md

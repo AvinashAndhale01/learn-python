@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{#- SEO additions. Keep this file small (see CLAUDE.md -> "SEO"). -#}
+
+{#- `seo_title` front matter replaces the whole <title> (used on the home page). -#}
+{% block htmltitle %}
+  {%- if page.meta and page.meta.seo_title %}
+    <title>{{ page.meta.seo_title }}</title>
+  {%- else %}
+    {{ super() }}
+  {%- endif %}
+{% endblock %}
+
+{#- Link previews (Open Graph, X/Twitter) and structured data (JSON-LD). -#}
+{% block extrahead %}
+  {%- set is_home = page.canonical_url == config.site_url %}
+  {%- if page.meta and page.meta.seo_title %}
+    {%- set title = page.meta.seo_title %}
+  {%- else %}
+    {%- set title = (page.title | striptags) ~ " - " ~ config.site_name %}
+  {%- endif %}
+  {%- set description = page.meta.description if page.meta and page.meta.description else config.site_description %}
+  <meta property="og:type" content="{{ 'website' if is_home else 'article' }}">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ title | e }}">
+  <meta property="og:description" content="{{ description | e }}">
+  <meta property="og:url" content="{{ page.canonical_url }}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ title | e }}">
+  <meta name="twitter:description" content="{{ description | e }}">
+  {%- if is_home %}
+    {%- set data = {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": config.site_name,
+      "url": config.site_url,
+      "description": description,
+      "inLanguage": "en",
+    } %}
+  {%- else %}
+    {%- set data = {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": page.title | striptags,
+      "description": description,
+      "url": page.canonical_url,
+      "inLanguage": "en",
+      "author": {"@type": "Person", "name": config.site_author},
+      "isPartOf": {"@type": "WebSite", "name": config.site_name, "url": config.site_url},
+    } %}
+  {%- endif %}
+  <script type="application/ld+json">{{ data | tojson }}</script>
+{% endblock %}
